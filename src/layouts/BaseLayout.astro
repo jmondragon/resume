@@ -4,12 +4,28 @@ import '@fontsource-variable/inter/wght.css';
 interface Props {
   title?: string;
   description?: string;
+  robots?: string;
 }
 
 const {
-  title = 'Josh Mondragon | Director of Software Engineering',
-  description = 'Director of Software Engineering and Systems Architect with over 25 years of defense-sector software and systems experience.',
+  title = 'Josh Mondragon | Software Engineering & Systems Architect',
+  description = 'Director of Software Engineering and Systems Architect with over 25 years delivering mission-critical software for the defense sector.',
+  robots = 'index,follow,max-image-preview:large',
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const socialImageUrl = new URL('/og-image.png', Astro.site).href;
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Josh Mondragon',
+  url: 'https://joshmondragon.com/',
+  jobTitle: 'Director of Software Engineering & Systems Architect',
+  sameAs: [
+    'https://github.com/jmondragon',
+    'https://linkedin.com/in/joshmondragon',
+  ],
+};
 ---
 
 <!doctype html>
@@ -18,14 +34,30 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F7F5F0" />
+    <meta name="author" content="Josh Mondragon" />
+    <meta name="robots" content={robots} />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://joshmondragon.com" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Josh Mondragon" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:secure_url" content={socialImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Josh Mondragon, Director of Software Engineering and Systems Architect" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+    <meta name="twitter:image:alt" content="Josh Mondragon, Director of Software Engineering and Systems Architect" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href="https://joshmondragon.com" />
     <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
   </head>
   <body>
     <slot />
