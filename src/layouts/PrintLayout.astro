@@ -1,6 +1,9 @@
 ---
 import { resume } from '../data/resume';
 
+import '@fontsource-variable/inter/wght.css';
+import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2';
+
 interface Props {
   title?: string;
 }
@@ -13,6 +16,13 @@ const { title = `${resume.name} Resume` } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="preload"
+      href={interLatinWoff2}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <meta name="robots" content="noindex,follow" />
     <meta name="author" content={resume.name} />
     <title>{title}</title>
@@ -31,7 +41,7 @@ const { title = `${resume.name} Resume` } = Astro.props;
   }
 
   :root {
-    font-family: Inter, 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Inter Variable', Inter, 'Helvetica Neue', Arial, sans-serif;
   }
 
   html,
