@@ -1,6 +1,7 @@
 ---
 import { resume } from '../data/resume';
 import QRCode from 'qrcode';
+import { X } from '@lucide/astro';
 
 const siteUrl = `https://${resume.contact.website}`;
 const emailShareUrl = `mailto:?subject=${encodeURIComponent(resume.name)}&body=${encodeURIComponent(`Here is ${resume.name}'s website: ${siteUrl}`)}`;
@@ -40,17 +41,7 @@ const siteQrSvg = await QRCode.toString(siteUrl, {
           aria-label="Close share dialog"
           title="Close"
         >
-          <svg
-            viewBox="0 0 24 24"
-            class="size-4"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            aria-hidden="true"
-          >
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
+          <X class="size-5" aria-hidden="true" />
         </button>
       </form>
     </div>
