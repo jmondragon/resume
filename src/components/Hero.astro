@@ -2,7 +2,9 @@
 import { resume } from '../data/resume';
 import QRCode from 'qrcode';
 
-const siteQrSvg = await QRCode.toString('https://joshmondragon.com', {
+const siteUrl = 'https://joshmondragon.com';
+const emailShareUrl = `mailto:?subject=${encodeURIComponent('Josh Mondragon')}&body=${encodeURIComponent(`Here is Josh Mondragon's website: ${siteUrl}`)}`;
+const siteQrSvg = await QRCode.toString(siteUrl, {
   type: 'svg',
   errorCorrectionLevel: 'M',
   margin: 1,
@@ -74,26 +76,108 @@ const siteQrSvg = await QRCode.toString('https://joshmondragon.com', {
             <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
           </svg>
         </a>
-        <details class="qr-share relative">
-          <summary
-            class="flex size-9 cursor-pointer list-none items-center justify-center rounded-full transition hover:bg-[#E9E6DF] hover:text-[#17324D] [&::-webkit-details-marker]:hidden"
-            aria-label="Show QR code for joshmondragon.com"
-            title="Show QR code"
-          >
-            <svg viewBox="0 0 24 24" class="size-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="18" cy="5" r="3" />
-              <circle cx="6" cy="12" r="3" />
-              <circle cx="18" cy="19" r="3" />
-              <path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4" />
-            </svg>
-          </summary>
-          <div class="qr-popover absolute right-0 top-full z-20 mt-2 w-48 rounded-md border border-[#CCD3DA] bg-[#F7F5F0] p-3 text-center shadow-lg">
-            <p class="text-xs font-semibold text-[#17324D]">Scan to visit my site</p>
-            <div class="mx-auto mt-2 w-40" role="img" aria-label="QR code for joshmondragon.com" set:html={siteQrSvg}></div>
-            <p class="mt-1 text-xs text-[#687586]">joshmondragon.com</p>
-          </div>
-        </details>
+        <button
+          id="open-share-dialog"
+          type="button"
+          class="flex size-9 items-center justify-center rounded-full transition hover:bg-[#E9E6DF] hover:text-[#17324D]"
+          aria-label="Share joshmondragon.com"
+          aria-haspopup="dialog"
+          aria-controls="share-dialog"
+          title="Share"
+        >
+          <svg viewBox="0 0 24 24" class="size-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4" />
+          </svg>
+        </button>
       </nav>
     </div>
   </div>
+  <dialog
+    id="share-dialog"
+    class="share-dialog fixed inset-0 m-auto w-[min(92vw,28rem)] max-w-none rounded-xl border border-[#CCD3DA] bg-[#F7F5F0] p-0 text-[#253044] shadow-2xl backdrop:bg-[#172033]/60"
+    aria-labelledby="share-dialog-title"
+    aria-describedby="share-dialog-description"
+  >
+    <div class="space-y-5 p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="share-dialog-title" class="text-xl font-semibold text-[#17324D]">Share my site</h2>
+          <p id="share-dialog-description" class="mt-1 text-sm text-[#566171]">Scan the QR code or share the link.</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="flex size-8 items-center justify-center rounded-full text-[#687586] transition hover:bg-[#E9E6DF] hover:text-[#17324D]" aria-label="Close share dialog" title="Close">
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div class="mx-auto flex w-fit items-center justify-center rounded-lg border border-[#BFC7D0] bg-white p-3 shadow-sm">
+        <div role="img" aria-label="QR code for joshmondragon.com" set:html={siteQrSvg}></div>
+      </div>
+      <div>
+        <label for="share-url" class="sr-only">Website URL</label>
+        <input id="share-url" type="url" readonly value={siteUrl} class="w-full rounded-md border border-[#CCD3DA] bg-white px-3 py-2 text-sm text-[#253044] outline-none focus:border-[#17324D]" />
+      </div>
+      <div class="flex flex-wrap justify-center gap-2">
+        <button id="copy-share-url" type="button" class="rounded-md bg-[#17324D] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#244967]">Copy link</button>
+        <a href={emailShareUrl} class="rounded-md border border-[#CCD3DA] px-4 py-2 text-sm font-semibold text-[#17324D] transition hover:bg-[#E9E6DF]">Email</a>
+        <button id="native-share" type="button" hidden class="rounded-md border border-[#CCD3DA] px-4 py-2 text-sm font-semibold text-[#17324D] transition hover:bg-[#E9E6DF]">Share…</button>
+      </div>
+      <p id="share-status" class="min-h-5 text-center text-sm text-[#566171]" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </dialog>
 </header>
+
+<script>
+  const shareDialog = document.getElementById('share-dialog');
+  const openShareButton = document.getElementById('open-share-dialog');
+  const copyShareButton = document.getElementById('copy-share-url');
+  const nativeShareButton = document.getElementById('native-share');
+  const shareUrlInput = document.getElementById('share-url');
+  const shareStatus = document.getElementById('share-status');
+
+  if (
+    !(shareDialog instanceof HTMLDialogElement) ||
+    !(openShareButton instanceof HTMLButtonElement) ||
+    !(copyShareButton instanceof HTMLButtonElement) ||
+    !(nativeShareButton instanceof HTMLButtonElement) ||
+    !(shareUrlInput instanceof HTMLInputElement) ||
+    !(shareStatus instanceof HTMLParagraphElement)
+  ) {
+    throw new Error('Share dialog controls are missing.');
+  }
+
+  openShareButton.addEventListener('click', () => shareDialog.showModal());
+  shareDialog.addEventListener('click', (event) => {
+    if (event.target === shareDialog) shareDialog.close();
+  });
+
+  copyShareButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrlInput.value);
+      shareStatus.textContent = 'Link copied to clipboard.';
+    } catch {
+      shareStatus.textContent = 'Could not copy the link. Select the URL above to copy it manually.';
+    }
+  });
+
+  if (typeof navigator.share === 'function') {
+    nativeShareButton.hidden = false;
+    nativeShareButton.addEventListener('click', async () => {
+      try {
+        await navigator.share({
+          title: 'Josh Mondragon',
+          text: "Josh Mondragon's website",
+          url: shareUrlInput.value,
+        });
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        shareStatus.textContent = 'Unable to open sharing options. Copy or email the link instead.';
+      }
+    });
+  }
+</script>
