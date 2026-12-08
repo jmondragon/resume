@@ -1,0 +1,139 @@
+---
+import { resume } from '../data/resume';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Social Preview</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        background: #F7F5F0;
+        color: #172033;
+        font-family: Arial, sans-serif;
+      }
+
+      #og-image {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        padding: 86px 122px 80px;
+        background: #F7F5F0;
+      }
+
+      .frame {
+        position: absolute;
+        inset: 36px;
+        border: 2px solid #D8D5CD;
+        border-radius: 14px;
+      }
+
+      .accent {
+        position: absolute;
+        top: 86px;
+        bottom: 86px;
+        left: 84px;
+        width: 5px;
+        border-radius: 3px;
+        background: #A65D43;
+      }
+
+      .content {
+        position: relative;
+        display: flex;
+        height: 100%;
+        flex-direction: column;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: #A65D43;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 3px;
+      }
+
+      h1 {
+        margin: 50px 0 24px;
+        color: #172033;
+        font-size: 68px;
+        font-weight: 700;
+        letter-spacing: -2px;
+        line-height: 1.05;
+      }
+
+      .title {
+        max-width: 930px;
+        margin: 0;
+        color: #17324D;
+        font-size: 36px;
+        font-weight: 600;
+        line-height: 1.32;
+      }
+
+      .description {
+        max-width: 950px;
+        margin: 30px 0 0;
+        color: #566171;
+        font-size: 22px;
+        line-height: 1.35;
+      }
+
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: auto;
+        border-top: 2px solid #D8D5CD;
+        padding-top: 24px;
+      }
+
+      footer p {
+        margin: 0;
+      }
+
+      .site-url {
+        color: #17324D;
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .label {
+        color: #687586;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="og-image">
+      <div class="frame"></div>
+      <div class="accent"></div>
+      <div class="content">
+        <p class="eyebrow">PROFESSIONAL PORTFOLIO</p>
+        <h1>{resume.name}</h1>
+        <p class="title">{resume.title}</p>
+        <p class="description">{resume.seoDescription}</p>
+        <footer>
+          <p class="site-url">{resume.contact.website}</p>
+          <p class="label">RESUME</p>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>

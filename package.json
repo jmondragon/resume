@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "playwright install chromium && astro build && node scripts/generate-pdf.mjs",
+    "build": "playwright install chromium && astro build && node scripts/generate-og-image.mjs && node scripts/generate-pdf.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "resume:pdf": "npm run build"

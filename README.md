@@ -10,7 +10,7 @@ npm run dev
 npm run build
 ```
 
-The home page includes dedicated browser print styling. The production build generates `dist/Josh-Mondragon-Resume.pdf` from that same page, with letter-sized pages, print typography, and controlled page breaks.
+The home page includes dedicated browser print styling. The production build generates `dist/Josh-Mondragon-Resume.pdf` from that same page, with letter-sized pages, print typography, and controlled page breaks. It also generates `dist/og-image.png` from the shared resume data, keeping the social preview image in sync with the current name, title, and description.
 
 ## Cloudflare Pages
 
@@ -22,7 +22,7 @@ Connect the `jmondragon/resume` GitHub repository to Cloudflare Pages with these
 - Root directory: `/`
 - Node.js version: `22`
 
-Cloudflare Pages will deploy production builds from `master` and create preview deployments for pull requests and other branches. The build script installs Playwright Chromium before building the downloadable PDF. GitHub Actions separately runs `astro check` and the production build on pushes and pull requests.
+Cloudflare Pages will deploy production builds from `master` and create preview deployments for pull requests and other branches. The build script installs Playwright Chromium before generating the social preview image and downloadable PDF. GitHub Actions separately runs `astro check` and the production build on pushes and pull requests.
 
 Add `joshmondragon.com` under the Pages project's **Custom domains** after the first deployment. Do not set `RESUME_PHONE` or `RESUME_ADDRESS` in public build settings; these are optional local-only overrides.
 

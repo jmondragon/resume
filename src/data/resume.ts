@@ -28,6 +28,8 @@ export type SkillGroup = {
 export const resume = {
   name: 'Josh Mondragon',
   title: 'Director of Software Engineering & Systems Architect',
+  seoDescription:
+    'Over 25 years delivering mission-critical software for the defense sector.',
   clearances: ['Active Top Secret / SCI (TS/SCI)', 'Active Secret'],
   summary:
     'Director of Software Engineering & Systems Architect with over 25 years of experience designing, coding, securing, and operationalizing mission-critical software for the defense sector. Blends active technical contribution across full-stack architecture (C#, Python, React, AI/RAG pipelines) with leadership of cross-functional engineering teams to accelerate Authority to Operate (ATO) delivery across multi-cloud and multi-classification networks (IL-4 through IL-6 / Unclassified to TS/SCI) for Space Force, Army, NRO, and NASA missions.',
