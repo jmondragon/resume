@@ -1,0 +1,23 @@
+---
+import { resume } from '../data/resume';
+---
+
+<section id="experience" class="mx-auto max-w-[1180px] px-5 py-10 sm:px-7 md:py-12" aria-labelledby="experience-heading">
+  <div>
+    <h2 id="experience-heading" class="mb-5 border-l-2 border-[#A65D43] pl-2.5 text-sm font-bold uppercase tracking-[0.1em] text-[#17324D]">Professional Experience</h2>
+    <div class="divide-y divide-[#D4D9DE] border-t border-[#17324D]">
+      {resume.experience.map((role) => (
+        <article class="experience-role py-5 first:pt-5">
+          <p class="text-xs font-bold uppercase tracking-[0.12em] text-[#778190]">{role.period}</p>
+          <h3 class="mt-1 text-lg font-bold leading-tight text-[#17324D]">{role.title}</h3>
+          <p class="mt-1 text-sm font-bold text-[#A65D43]">{role.organization}</p>
+          <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-7 text-[#566171]">
+            {role.highlights.map((highlight) => (
+              <li class="pl-1">{highlight}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

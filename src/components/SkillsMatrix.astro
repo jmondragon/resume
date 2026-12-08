@@ -1,0 +1,17 @@
+---
+import { resume } from '../data/resume';
+---
+
+<section id="competencies" class="mx-auto max-w-[1180px] px-5 py-10 sm:px-7 md:py-12" aria-labelledby="skills-heading">
+  <div class="border-t border-[#17324D] pt-5">
+    <h2 id="skills-heading" class="mb-5 border-l-2 border-[#A65D43] pl-2.5 text-sm font-bold uppercase tracking-[0.1em] text-[#17324D]">Core Technical Competencies</h2>
+    <div class="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+      {resume.skills.map((group) => (
+        <article class="skill-group">
+          <h3 class="border-b border-[#CCD3DA] pb-1.5 text-sm font-bold text-[#17324D]">{group.title}</h3>
+          <p class="mt-2 text-sm leading-5 text-[#566171]">{group.skills.join(', ')}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

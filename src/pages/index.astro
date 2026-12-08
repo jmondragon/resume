@@ -1,16 +1,22 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import SkillsMatrix from '../components/SkillsMatrix.astro';
+import EducationSection from '../components/EducationSection.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <main>
+    <Hero />
+    <ExperienceSection />
+    <SkillsMatrix />
+    <EducationSection />
+  </main>
+  <footer class="border-t border-[#CCD3DA]">
+    <div class="mx-auto flex max-w-[1040px] flex-col gap-2 px-6 py-7 text-xs text-[#667080] sm:px-8 sm:flex-row sm:justify-between">
+      <p>© {new Date().getFullYear()} Joshua Mondragon</p>
+      <p>josh.mondragon@outlook.com</p>
+    </div>
+  </footer>
+</BaseLayout>

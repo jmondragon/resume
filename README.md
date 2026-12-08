@@ -1,43 +1,38 @@
-# Astro Starter Kit: Minimal
+# Joshua Mondragon Portfolio
+
+A static Astro portfolio and resume for Joshua Mondragon, designed for deployment to Cloudflare Pages.
+
+## Development
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
+npm run build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The home page includes dedicated browser print styling. The production build generates `dist/Joshua-Mondragon-Resume.pdf` from that same page, with letter-sized pages, print typography, and controlled page breaks.
 
-## 🚀 Project Structure
+## Cloudflare Pages
 
-Inside of your Astro project, you'll see the following folders and files:
+Connect the `jmondragon/resume` GitHub repository to Cloudflare Pages with these build settings:
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+- Production branch: `master`
+- Build command: `npx playwright install --with-deps chromium && npm run build`
+- Build output directory: `dist`
+- Root directory: `/`
+- Node.js version: `22`
+
+Cloudflare Pages will deploy production builds from `master` and create preview deployments for pull requests and other branches. The Chromium installation is required because the build generates the downloadable PDF with Playwright. GitHub Actions separately runs `astro check` and the production build on pushes and pull requests.
+
+Add `joshmondragon.com` under the Pages project's **Custom domains** after the first deployment. Do not set `RESUME_PHONE` or `RESUME_ADDRESS` in public build settings; these are optional local-only overrides.
+
+## Content
+
+Edit `src/data/resume.ts` to update web and print resume content from one source of truth.
+
+Optional local-only contact overrides can be supplied through `.env.local`:
+
+```dotenv
+RESUME_PHONE=...
+RESUME_ADDRESS=...
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

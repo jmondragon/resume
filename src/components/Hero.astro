@@ -1,0 +1,31 @@
+---
+import { resume } from '../data/resume';
+---
+
+<header>
+  <div class="hero-content mx-auto max-w-[1180px] px-5 pb-10 pt-10 text-center sm:px-7 md:pb-12 md:pt-12">
+    <div>
+      <h1 class="text-[40px] font-bold leading-[1.05] tracking-[-0.035em] text-[#172033] sm:text-[52px]">
+        {resume.name}
+      </h1>
+      <p class="hero-title mt-2 text-xs font-bold uppercase tracking-[0.12em] text-[#A65D43]">{resume.title}</p>
+      <aside class="contact-details mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm leading-6 text-[#566171]" aria-label="Contact information">
+        {resume.contact.phone && <>{resume.contact.phone}<span aria-hidden="true">·</span></>}
+        <a class="hover:text-[#17324D]" href={`mailto:${resume.contact.email}`}>{resume.contact.email}</a>
+        <span aria-hidden="true">·</span>
+        <a class="hover:text-[#17324D]" href={`https://${resume.contact.linkedin}`} target="_blank" rel="noreferrer">{resume.contact.linkedin}</a>
+        <span aria-hidden="true">·</span>
+        <a class="hover:text-[#17324D]" href={`https://${resume.contact.website}`}>{resume.contact.website}</a>
+      </aside>
+      <p class="hero-summary mx-auto mt-5 max-w-[900px] text-[17px] leading-7 text-[#414B5B]">{resume.summary}</p>
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-[#566171]">
+        {resume.clearances.map((clearance, index) => (
+          <>
+            {index > 0 && <span aria-hidden="true" class="text-[#BBC3CB]">|</span>}
+            <span class="font-bold text-[#17324D]">{clearance}</span>
+          </>
+        ))}
+      </div>
+    </div>
+  </div>
+</header>
