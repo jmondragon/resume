@@ -7,6 +7,9 @@ A static Astro portfolio and resume for Josh Mondragon, designed for deployment 
 ```sh
 npm install
 npm run dev
+npm run lint
+npm run format
+npm run format:check
 npm run build
 ```
 
@@ -22,7 +25,7 @@ Connect the `jmondragon/resume` GitHub repository to Cloudflare Pages with these
 - Root directory: `/`
 - Node.js version: `22`
 
-Cloudflare Pages will deploy production builds from `master` and create preview deployments for pull requests and other branches. The build script installs Playwright Chromium before generating the social preview image and downloadable PDF. GitHub Actions separately runs `astro check` and the production build on pushes and pull requests.
+Cloudflare Pages will deploy production builds from `master` and create preview deployments for pull requests and other branches. The build script installs Playwright Chromium before generating the social preview image and downloadable PDF. GitHub Actions runs ESLint, Prettier's check mode, `astro check`, and the production build on pushes and pull requests.
 
 Add `joshmondragon.com` under the Pages project's **Custom domains** after the first deployment. Do not set `RESUME_PHONE` or `RESUME_ADDRESS` in public build settings; these are optional local-only overrides.
 

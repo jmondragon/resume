@@ -27,7 +27,8 @@ const server = http.createServer(async (request, response) => {
     if (!path.extname(relativePath)) relativePath += '/index.html';
 
     const filePath = path.resolve(dist, `.${relativePath}`);
-    if (!filePath.startsWith(dist)) {
+    const pathFromDist = path.relative(dist, filePath);
+    if (pathFromDist.startsWith('..') || path.isAbsolute(pathFromDist)) {
       response.writeHead(403).end();
       return;
     }
@@ -37,8 +38,23 @@ const server = http.createServer(async (request, response) => {
       'Content-Type': contentTypes[path.extname(filePath)] ?? 'application/octet-stream',
     });
     response.end(data);
-  } catch {
-    response.writeHead(404).end('Not found');
+  } catch (error) {
+    if (error instanceof URIError) {
+      response.writeHead(400).end('Bad request');
+      return;
+    }
+
+    if (
+      error instanceof Error &&
+      'code' in error &&
+      (error.code === 'ENOENT' || error.code === 'ENOTDIR')
+    ) {
+      response.writeHead(404).end('Not found');
+      return;
+    }
+
+    console.error('Unable to serve built file', error);
+    response.writeHead(500).end('Internal server error');
   }
 });
 
@@ -46,18 +62,21 @@ await new Promise((resolve) => server.listen(port, '127.0.0.1', resolve));
 
 try {
   const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage();
-  await page.goto(`http://127.0.0.1:${port}/`, {
-    waitUntil: 'networkidle',
-  });
-  await page.pdf({
-    path: path.join(dist, 'Josh-Mondragon-Resume.pdf'),
-    format: 'Letter',
-    printBackground: true,
-    preferCSSPageSize: true,
-  });
-  await browser.close();
-  console.log('Generated dist/Josh-Mondragon-Resume.pdf');
+  try {
+    const page = await browser.newPage();
+    await page.goto(`http://127.0.0.1:${port}/`, {
+      waitUntil: 'networkidle',
+    });
+    await page.pdf({
+      path: path.join(dist, 'Josh-Mondragon-Resume.pdf'),
+      format: 'Letter',
+      printBackground: true,
+      preferCSSPageSize: true,
+    });
+    console.log('Generated dist/Josh-Mondragon-Resume.pdf');
+  } finally {
+    await browser.close();
+  }
 } finally {
   server.close();
 }

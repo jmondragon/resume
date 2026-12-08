@@ -1,0 +1,80 @@
+---
+import { resume } from '../data/resume';
+import ShareDialog from './ShareDialog.astro';
+---
+
+<nav
+  class="profile-links mt-5 flex items-center justify-center gap-2 text-[#687586]"
+  aria-label="Profile links"
+>
+  <a
+    class="flex size-9 items-center justify-center rounded-full transition hover:bg-[#E9E6DF] hover:text-[#17324D]"
+    href="/Josh-Mondragon-Resume.pdf"
+    aria-label="Download resume PDF"
+    title="Download resume PDF"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      class="size-[18px]"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6M8 13h8M8 17h8" />
+    </svg>
+  </a>
+  <a
+    class="flex size-9 items-center justify-center rounded-full transition hover:bg-[#E9E6DF] hover:text-[#17324D]"
+    href={`https://${resume.contact.github}`}
+    target="_blank"
+    rel="noreferrer"
+    aria-label="GitHub profile"
+    title="GitHub"
+  >
+    <svg viewBox="0 0 24 24" class="size-[18px]" fill="currentColor" aria-hidden="true">
+      <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-1.9c-3.14.69-3.8-1.34-3.8-1.34-.51-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.73 1.17 1.73 1.17 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.72-1.5-2.51-.29-5.15-1.26-5.15-5.59 0-1.23.44-2.24 1.17-3.03-.12-.28-.51-1.43.11-2.99 0 0 .95-.3 3.11 1.16a10.8 10.8 0 0 1 5.65 0c2.16-1.46 3.1-1.16 3.1-1.16.63 1.56.23 2.71.12 2.99.73.79 1.16 1.8 1.16 3.03 0 4.34-2.64 5.3-5.16 5.58.41.34.76 1.04.76 2.1v3.11c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z" />
+    </svg>
+  </a>
+  <a
+    class="flex size-9 items-center justify-center rounded-full transition hover:bg-[#E9E6DF] hover:text-[#17324D]"
+    href={`https://${resume.contact.linkedin}`}
+    target="_blank"
+    rel="noreferrer"
+    aria-label="LinkedIn profile"
+    title="LinkedIn"
+  >
+    <svg viewBox="0 0 24 24" class="size-[18px]" fill="currentColor" aria-hidden="true">
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
+    </svg>
+  </a>
+  <button
+    id="open-share-dialog"
+    type="button"
+    class="flex size-9 items-center justify-center rounded-full transition hover:bg-[#E9E6DF] hover:text-[#17324D]"
+    aria-label={`Share ${resume.contact.website}`}
+    aria-haspopup="dialog"
+    aria-controls="share-dialog"
+    title="Share"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      class="size-[18px]"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="18" cy="5" r="3" />
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="18" cy="19" r="3" />
+      <path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4" />
+    </svg>
+  </button>
+</nav>
+<ShareDialog />

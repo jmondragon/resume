@@ -21,9 +21,7 @@ import { resume } from '../../data/resume';
     <section class="mt-2 break-after-avoid">
       <h2 class="text-[8.5pt] font-bold uppercase tracking-[0.12em]">Professional Summary</h2>
       <p class="mt-1">{resume.summary}</p>
-      <p class="mt-1 font-semibold">
-        Security Clearance: {resume.clearances.join(' | ')}
-      </p>
+      <p class="mt-1 font-semibold">Security Clearance: {resume.clearances.join(' | ')}</p>
     </section>
 
     <section class="mt-2 break-after-avoid">
@@ -52,7 +50,9 @@ import { resume } from '../../data/resume';
       <h2 class="text-[8.5pt] font-bold uppercase tracking-[0.12em]">Core Competencies</h2>
       <div class="mt-1 grid grid-cols-2 gap-x-4 gap-y-0.5">
         {resume.skills.map((group) => (
-          <p><strong>{group.title}:</strong> {group.skills.join(', ')}</p>
+          <p>
+            <strong>{group.title}:</strong> {group.skills.join(', ')}
+          </p>
         ))}
       </div>
     </section>
@@ -60,7 +60,9 @@ import { resume } from '../../data/resume';
     <section class="mt-2 break-after-avoid">
       <h2 class="text-[8.5pt] font-bold uppercase tracking-[0.12em]">Education</h2>
       {resume.education.map((item) => (
-        <p class="mt-0.5"><strong>{item.title}:</strong> {item.detail}</p>
+        <p class="mt-0.5">
+          <strong>{item.title}:</strong> {item.detail}
+        </p>
       ))}
     </section>
   </main>

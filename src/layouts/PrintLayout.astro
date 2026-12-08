@@ -1,9 +1,11 @@
 ---
+import { resume } from '../data/resume';
+
 interface Props {
   title?: string;
 }
 
-const { title = 'Josh Mondragon Resume' } = Astro.props;
+const { title = `${resume.name} Resume` } = Astro.props;
 ---
 
 <!doctype html>
@@ -12,7 +14,7 @@ const { title = 'Josh Mondragon Resume' } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex,follow" />
-    <meta name="author" content="Josh Mondragon" />
+    <meta name="author" content={resume.name} />
     <title>{title}</title>
   </head>
   <body>
@@ -21,7 +23,7 @@ const { title = 'Josh Mondragon Resume' } = Astro.props;
 </html>
 
 <style is:global>
-  @import "tailwindcss";
+  @import 'tailwindcss';
 
   @page {
     size: letter;
@@ -29,12 +31,12 @@ const { title = 'Josh Mondragon Resume' } = Astro.props;
   }
 
   :root {
-    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    font-family: Inter, 'Helvetica Neue', Arial, sans-serif;
   }
 
   html,
   body {
-    background: #FFFFFF;
+    background: #ffffff;
     color: #111827;
   }
 

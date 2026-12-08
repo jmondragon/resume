@@ -2,9 +2,18 @@
 import { resume } from '../data/resume';
 ---
 
-<section id="experience" class="mx-auto max-w-[1180px] px-5 py-10 sm:px-7 md:py-12" aria-labelledby="experience-heading">
+<section
+  id="experience"
+  class="mx-auto max-w-[1180px] px-5 py-10 sm:px-7 md:py-12"
+  aria-labelledby="experience-heading"
+>
   <div>
-    <h2 id="experience-heading" class="mb-5 border-l-2 border-[#A65D43] pl-2.5 text-sm font-bold uppercase tracking-[0.1em] text-[#17324D]">Professional Experience</h2>
+    <h2
+      id="experience-heading"
+      class="mb-5 border-l-2 border-[#A65D43] pl-2.5 text-sm font-bold uppercase tracking-[0.1em] text-[#17324D]"
+    >
+      Professional Experience
+    </h2>
     <div class="divide-y divide-[#D4D9DE] border-t border-[#17324D]">
       {resume.experience.map((role) => (
         <article class="experience-role py-5 first:pt-5">

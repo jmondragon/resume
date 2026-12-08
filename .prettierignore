@@ -1,0 +1,4 @@
+AGENTS.md
+dist/
+.astro/
+node_modules/
