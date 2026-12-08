@@ -51,13 +51,13 @@ try {
     waitUntil: 'networkidle',
   });
   await page.pdf({
-    path: path.join(dist, 'Joshua-Mondragon-Resume.pdf'),
+    path: path.join(dist, 'Josh-Mondragon-Resume.pdf'),
     format: 'Letter',
     printBackground: true,
     preferCSSPageSize: true,
   });
   await browser.close();
-  console.log('Generated dist/Joshua-Mondragon-Resume.pdf');
+  console.log('Generated dist/Josh-Mondragon-Resume.pdf');
 } finally {
   server.close();
 }

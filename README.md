@@ -1,6 +1,6 @@
-# Joshua Mondragon Portfolio
+# Josh Mondragon Portfolio
 
-A static Astro portfolio and resume for Joshua Mondragon, designed for deployment to Cloudflare Pages.
+A static Astro portfolio and resume for Josh Mondragon, designed for deployment to Cloudflare Pages.
 
 ## Development
 
@@ -10,7 +10,7 @@ npm run dev
 npm run build
 ```
 
-The home page includes dedicated browser print styling. The production build generates `dist/Joshua-Mondragon-Resume.pdf` from that same page, with letter-sized pages, print typography, and controlled page breaks.
+The home page includes dedicated browser print styling. The production build generates `dist/Josh-Mondragon-Resume.pdf` from that same page, with letter-sized pages, print typography, and controlled page breaks.
 
 ## Cloudflare Pages
 

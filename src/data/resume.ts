@@ -26,7 +26,7 @@ export type SkillGroup = {
 };
 
 export const resume = {
-  name: 'Joshua Mondragon',
+  name: 'Josh Mondragon',
   title: 'Director of Software Engineering & Systems Architect',
   clearances: ['Active Top Secret / SCI (TS/SCI)', 'Active Secret'],
   summary:
