@@ -17,12 +17,12 @@ The home page includes dedicated browser print styling. The production build gen
 Connect the `jmondragon/resume` GitHub repository to Cloudflare Pages with these build settings:
 
 - Production branch: `master`
-- Build command: `npx playwright install --with-deps chromium && npm run build`
+- Build command: `npm run build`
 - Build output directory: `dist`
 - Root directory: `/`
 - Node.js version: `22`
 
-Cloudflare Pages will deploy production builds from `master` and create preview deployments for pull requests and other branches. The Chromium installation is required because the build generates the downloadable PDF with Playwright. GitHub Actions separately runs `astro check` and the production build on pushes and pull requests.
+Cloudflare Pages will deploy production builds from `master` and create preview deployments for pull requests and other branches. The build script installs Playwright Chromium before building the downloadable PDF. GitHub Actions separately runs `astro check` and the production build on pushes and pull requests.
 
 Add `joshmondragon.com` under the Pages project's **Custom domains** after the first deployment. Do not set `RESUME_PHONE` or `RESUME_ADDRESS` in public build settings; these are optional local-only overrides.
 
